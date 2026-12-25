@@ -1,0 +1,18 @@
+import { Navigate } from "react-router-dom";
+import { getRole } from "../../utils/storage";
+
+const ProtectedRoute = ({ allowedRoles, children }) => {
+  const role = getRole();
+
+  if (!role) {
+    return <Navigate to="/login" replace />;
+  }
+
+  if (!allowedRoles.includes(role)) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return children;
+};
+
+export default ProtectedRoute;
